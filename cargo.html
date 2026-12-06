@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАКТ — бот для поиска груза</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .cargo-hero { padding: 70px 0 10px; }
+  .cargo-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 46px; align-items: start; }
+  .phone { width: 360px; max-width: 100%; margin: 0 auto; border-radius: 34px; padding: 12px;
+    background: linear-gradient(180deg,#14181A,#0B0E10); border: 1px solid var(--stroke-2);
+    box-shadow: 0 40px 90px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06); }
+  .phone-in { border-radius: 26px; overflow: hidden; background: #0D1113; border: 1px solid var(--stroke); }
+  .ph-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--stroke); }
+  .ph-ava { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(140deg,#5FE3A1,#1F8C5F);
+    display: grid; place-items: center; color: #04120B; font-weight: 600; font-size: 13px; }
+  .ph-name { font-size: 13px; font-weight: 500; }
+  .ph-status { font-size: 11px; color: var(--mint); }
+  .chat { padding: 14px; display: grid; gap: 10px; min-height: 430px; align-content: start; }
+  .msg { max-width: 84%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; }
+  .msg.in { background: #1B2224; color: var(--fg); border-bottom-left-radius: 5px; }
+  .msg.out { background: linear-gradient(180deg,#2FBE7C,#1F9B64); color: #04120B; border-bottom-right-radius: 5px; margin-left: auto; font-weight: 500; }
+  .msg time { display: block; font: 500 9.5px/1 'JetBrains Mono', monospace; opacity: .6; margin-top: 6px; }
+  .load { display: grid; gap: 3px; padding: 10px 11px; border-radius: 10px; background: rgba(255,255,255,.05); margin-top: 8px; font-size: 12px; }
+  .load b { font-size: 12.5px; font-weight: 500; }
+  .load i { font-style: normal; color: var(--mint); font: 500 12px/1 'JetBrains Mono', monospace; }
+  .load small { color: var(--muted); font-size: 11px; }
+  .route { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .route s { text-decoration: none; color: var(--muted); }
+  .table-loads { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 13.5px; }
+  .table-loads th, .table-loads td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--stroke); }
+  .table-loads th { font: 500 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .table-loads td b { color: var(--mint); font-weight: 500; }
+  .flow { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 34px; }
+  .fbox { padding: 18px; border: 1px solid var(--stroke); border-radius: 16px; background: rgba(255,255,255,.03); position: relative; }
+  .fbox h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+  .fbox p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .fbox::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--mint); }
+  .fbox:last-child::after { display: none; }
+  @media (max-width: 980px) { .cargo-grid, .flow { grid-template-columns: 1fr; } .fbox::after { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="">ТА<span>К</span>Т</a>
+    <a class="navlink" href="#services">Услуги</a>
+    <a class="navlink" href="dashboard.html">Панель</a>
+    <a class="navlink" href="video.html">Видео</a>
+    <span class="spacer"></span>
+    <a class="btn btn-mint btn-sm" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+
+<main>
+  <section class="cargo-hero">
+    <div class="wrap cargo-grid">
+      <div>
+        <div class="eyebrow">автоматизация · пример работы</div>
+        <h1>Бот ищет груз,<br>пока вы <em>в дороге</em></h1>
+        <p class="lead">Водитель пишет маршрут и параметры — бот присылает подходящие заявки с ценой, отклик в один тап, обратная загрузка тоже под рукой. Лента обновляется сама: без сайтов, звонков и блокнота.</p>
+        <div class="hero-cta">
+          <a class="btn btn-mint" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Хочу такого бота</a>
+          <a class="btn btn-ghost" href="#prices">Стоимость</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> интерактивный макет — сценарий поиска груза для перевозчика</div>
+
+        <div class="flow">
+          <div class="fbox"><h4>Маршрут словами</h4><p>«Москва — Казань, тент 20 т, завтра». Бот сам разбирает город, тип кузова и дату.</p></div>
+          <div class="fbox"><h4>Отбор заявок</h4><p>Фильтр по направлению, тоннажу и дате. Ставка за км и общая сумма — сразу в сообщении.</p></div>
+          <div class="fbox"><h4>Отклик и напоминание</h4><p>Один тап — отклик ушёл. Контакт, адрес и напоминание за 2 часа до загрузки.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone">
+          <div class="phone-in">
+            <div class="ph-top">
+              <div class="ph-ava">Г</div>
+              <div><div class="ph-name">Грузы · лента</div><div class="ph-status">онлайн · ищет по 14 площадкам</div></div>
+            </div>
+            <div class="chat" id="chat"></div>
+          </div>
+        </div>
+        <div class="admin-note" style="margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(95,227,161,.35);background:rgba(95,227,161,.06);font-size:12px;color:var(--fg-soft)">
+          <b style="color:var(--mint)">Что делает бот:</b> собирает заявки, отсекает просроченные и «пустые» ставки, помечает проверенных грузоотправителей.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">лента</div><h2>Свежие грузы<br>по маршруту</h2></div>
+        <p class="lead" style="max-width:34ch">Так выглядит лента, которую бот присылает в чат: направление, кузов, вес, дата и ставка.</p>
+      </div>
+      <table class="table-loads">
+        <tr><th>маршрут</th><th>кузов</th><th>вес</th><th>загрузка</th><th>ставка</th></tr>
+        <tr><td>Москва → Казань</td><td>тент</td><td>20 т</td><td>12.12, 09:00</td><td><b>65 000 ₽</b></td></tr>
+        <tr><td>Казань → Москва</td><td>тент</td><td>18 т</td><td>14.12, 08:00</td><td><b>48 000 ₽</b></td></tr>
+        <tr><td>Москва → Нижний Новгород</td><td>фура</td><td>22 т</td><td>12.12, 14:00</td><td><b>38 000 ₽</b></td></tr>
+        <tr><td>Челябинск → Москва</td><td>реф</td><td>20 т</td><td>13.12, 07:00</td><td><b>92 000 ₽</b></td></tr>
+        <tr><td>Казань → Екатеринбург</td><td>тент</td><td>16 т</td><td>15.12, 10:00</td><td><b>57 000 ₽</b></td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const MSGS = [
+  ['out', 'Ищу груз Москва → Казань, тент 20 т, завтра', '09:12'],
+  ['in', 'Понял: Москва → Казань, тент 20 т, 12 декабря. Смотрю ленты…', '09:12'],
+  ['in', 'Нашёл три заявки:<div class="load"><b>Москва → Казань</b><small>тент 20 т · загрузка 12.12, 09:00</small><i>65 000 ₽ · 52 ₽/км</i></div><div class="load"><b>Москва → Казань</b><small>тент 20 т · загрузка 12.12, 15:00</small><i>61 000 ₽ · 49 ₽/км</i></div><div class="load"><b>Москва → Зеленодольск</b><small>тент 18 т · загрузка 12.12, 11:30</small><i>58 000 ₽ · 47 ₽/км</i></div>', '09:13'],
+  ['out', 'Беру первую', '09:14'],
+  ['in', 'Отклик отправлен. Контакт: Пётр, +7 900 ***-**-41. Адрес: Москва, Дмитровское ш., 71, склад 4.<br>Напомню за 2 часа до загрузки.', '09:14'],
+  ['in', 'Обратная загрузка: Казань → Москва, 18 т, 14 декабря — 48 000 ₽. Показать?', '09:15'],
+];
+const step = +(new URLSearchParams(location.search).get('step') || 99);
+const box = document.getElementById('chat');
+MSGS.slice(0, step).forEach(([dir, text, time]) => {
+  const el = document.createElement('div');
+  el.className = 'msg ' + dir;
+  el.innerHTML = text + '<time>' + time + '</time>';
+  box.appendChild(el);
+});
+</script>
+</body>
+</html>

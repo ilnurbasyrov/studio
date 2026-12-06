@@ -88,11 +88,11 @@
 
 /* бары этапов */
 .bars { display: grid; gap: 12px; }
-.bar-row { display: grid; grid-template-columns: 124px 1fr 46px; gap: 12px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 116px 1fr 64px; gap: 12px; align-items: center; font-size: 12.5px; color: var(--muted); }
 .bar-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .06); overflow: hidden; }
 .bar-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #34C983, #8CF7C6); transition: width 1s var(--ease); }
-.bar-row b { font: 500 12px/1 'JetBrains Mono', monospace; color: var(--fg-soft); text-align: right; }
+.bar-row b { font: 500 12px/1 'JetBrains Mono', monospace; color: var(--fg-soft); text-align: right; white-space: nowrap; }
 
 /* таблица */
 .table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -118,6 +118,9 @@
 .log-time { font: 500 10.5px/1 'JetBrains Mono', monospace; color: var(--muted); margin-top: 4px; }
 
 /* heatmap */
+@media (max-width: 900px) {
+  .heat i { height: 20px !important; }
+}
 .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); grid-auto-columns: 13px; justify-content: start; gap: 4px; }
 .heat i { width: 13px; height: 13px; border-radius: 3px; background: rgba(255, 255, 255, .05); display: block; }
 .heat-legend { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-top: 10px; }
