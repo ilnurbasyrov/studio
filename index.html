@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАКТ — автоматизация, панели и видео для бизнеса</title>
+<meta name="description" content="Автоматизация рутины на n8n и Telegram, панели управления на своих данных, короткие видео для продаж. Под ключ, на вашем сервере.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235FE3A1'/%3E%3Cpath d='M9 21c4 3 10 3 14 0' stroke='%2304120B' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://ilnurbasyrov.github.io/studio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ТАКТ — автоматизация, панели и видео для бизнеса">
+<meta property="og:description" content="Боты, панели управления и короткие видео под ключ. Живые демо: панель операций, бот броней, три ролика.">
+<meta property="og:image" content="https://ilnurbasyrov.github.io/studio/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="">ТА<span>К</span>Т</a>
+    <a class="navlink" href="#services">Услуги</a>
+    <a class="navlink" href="#demos">Демо</a>
+    <a class="navlink" href="#process">Процесс</a>
+    <a class="navlink" href="#prices">Цены</a>
+    <span class="spacer"></span>
+    <a class="btn btn-mint btn-sm" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать в Telegram</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">автоматизация · панели · видео</div>
+        <h1>
+          <span class="line">Рутина уходит.</span>
+          <span class="line"><em>Система</em> остаётся.</span>
+        </h1>
+        <p class="lead">Собираю то, что делает работу за человека: боты, которые следят и присылают, панели, где видно всё сразу, и ролики, которые продают без вашего участия.</p>
+        <div class="hero-cta">
+          <a class="btn btn-mint" href="#demos">Посмотреть, как это работает</a>
+          <a class="btn btn-ghost" href="#prices">Сколько стоит</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> панель, бот и три ролика — сделаны мной, можно потыкать без звонка</div>
+      </div>
+
+      <div class="card live">
+        <div class="live-head">
+          <span class="live-title">заказы · сегодня</span>
+          <span class="mono" style="font-size:11px;color:var(--muted)" id="live-time">—</span>
+        </div>
+        <div class="live-body">
+          <div class="ring">
+            <svg width="132" height="132" viewBox="0 0 132 132">
+              <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>
+              <circle id="ring-arc" cx="66" cy="66" r="56" fill="none" stroke="url(#g1)" stroke-width="10"
+                      stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/>
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8CF7C6"/><stop offset="1" stop-color="#2FBE7C"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="ring-val"><b id="ring-num">0</b><small>заказов</small></div>
+          </div>
+          <div class="live-rows">
+            <div class="live-row"><span>выручка за день</span><b id="k-rev">—</b></div>
+            <div class="live-row"><span>средний чек</span><b id="k-avg">—</b></div>
+            <div class="live-row"><span>повторные гости</span><b id="k-rep">—</b></div>
+          </div>
+        </div>
+        <div class="spark">
+          <svg width="100%" height="54" viewBox="0 0 360 54" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 44 L36 40 L72 42 L108 30 L144 33 L180 22 L216 26 L252 16 L288 20 L324 10 L360 13"
+                  fill="none" stroke="#5FE3A1" stroke-width="1.6" stroke-linecap="round" opacity=".9" class="line"/>
+          </svg>
+        </div>
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px">демо-витрина: кофейня «Полдень» · данные обновляются каждые 30 секунд</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="stack reveal" style="padding-bottom:26px">
+    <span class="chip">n8n</span><span class="chip">Telegram Bot API</span><span class="chip">Python</span>
+    <span class="chip">Next.js</span><span class="chip">shadcn/ui</span><span class="chip">ECharts</span>
+    <span class="chip">Postgres</span><span class="chip">ffmpeg</span><span class="chip">Whisper</span>
+  </div></div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">услуги</div>
+          <h2>Три вещи, которые<br><em>освобождают время</em></h2>
+        </div>
+        <p class="lead" style="max-width:38ch">Не «внедрение ИИ» ради галочки, а конкретный результат: меньше ручной работы, видно цифры, есть что показать клиентам.</p>
+      </div>
+
+      <div class="services">
+        <article class="card svc card-pad reveal">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><path d="M4 7h9M4 12h13M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="20" cy="17" r="2"/></svg></div>
+          <h3>Автоматизация<br>и боты</h3>
+          <p>Забираю работу, которую делают руками каждый день: сбор данных, проверки, отчёты, ответы клиентам.</p>
+          <ul>
+            <li>Telegram-бот с логикой и оплатой</li>
+            <li>Мониторинг сайтов, цен, вакансий, тендеров</li>
+            <li>Дайджесты и отчёты по расписанию</li>
+            <li>Связка с Google Таблицами, CRM, почтой</li>
+          </ul>
+          <div class="svc-foot">
+            <div class="price-from">от 15 000 ₽<small>3–7 дней</small></div>
+            <a class="btn btn-ghost btn-sm" href="automation.html">Как работает →</a>
+          </div>
+        </article>
+
+        <article class="card svc card-pad reveal">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14h4M8 17h7"/></svg></div>
+          <h3>Панели<br>и дашборды</h3>
+          <p>Один экран вместо семи таблиц: показатели, заявки, деньги, склад — с фильтрами и живым обновлением.</p>
+          <ul>
+            <li>Админка под ваш процесс</li>
+            <li>Графики, воронки, тепловые карты</li>
+            <li>Доступы по ролям, история действий</li>
+            <li>Разворачиваю на вашем сервере</li>
+          </ul>
+          <div class="svc-foot">
+            <div class="price-from">от 25 000 ₽<small>5–14 дней</small></div>
+            <a class="btn btn-ghost btn-sm" href="dashboard.html">Открыть демо →</a>
+          </div>
+        </article>
+
+        <article class="card svc card-pad reveal">
+          <div class="svc-ico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 6.5h4"/><path d="M9.5 14.5l2 2 3.5-4"/></svg></div>
+          <h3>Видео<br>и контент</h3>
+          <p>Короткие вертикальные ролики для соцсетей и сайта: из длинной записи, из скриншотов или с нуля по сценарию.</p>
+          <ul>
+            <li>Нарезка вебинаров и подкастов в шортсы</li>
+            <li>Субтитры, озвучка, кинетические титры</li>
+            <li>Демо продукта и обучающие ролики</li>
+            <li>Пакет на месяц с регулярным выходом</li>
+          </ul>
+          <div class="svc-foot">
+            <div class="price-from">от 3 000 ₽<small>за ролик</small></div>
+            <a class="btn btn-ghost btn-sm" href="video.html">Смотреть примеры →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">демо</div>
+          <h2>Не картинки,<br><em>а рабочие штуки</em></h2>
+        </div>
+        <p class="lead" style="max-width:36ch">Всё, что ниже, работает на моём сервере прямо сейчас. Можно потыкать без регистрации и звонка.</p>
+      </div>
+
+      <div class="demos">
+        <a class="card demo reveal" href="dashboard.html">
+          <div class="demo-media"><img src="img/dashboard.png" alt="Панель управления агентами"><span class="demo-tag">панель</span></div>
+          <div class="demo-body">
+            <div><h3>Панель операций</h3><span>агенты, бюджет, журнал действий — живые данные</span></div>
+            <div class="demo-arrow">↗</div>
+          </div>
+        </a>
+
+        <a class="card demo reveal" href="automation.html">
+          <div class="demo-media"><img src="img/automation.png" alt="Автоматизация на n8n"><span class="demo-tag">бот</span></div>
+          <div class="demo-body">
+            <div><h3>Дайджест в Telegram</h3><span>n8n + бот, сбор и проверка</span></div>
+            <div class="demo-arrow">↗</div>
+          </div>
+        </a>
+
+        <a class="card demo reveal" href="video.html">
+          <div class="demo-media"><img src="img/video.png" alt="Вертикальные ролики"><span class="demo-tag">видео</span></div>
+          <div class="demo-body">
+            <div><h3>Три ролика</h3><span>нарезка, демо, титры</span></div>
+            <div class="demo-arrow">↗</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">процесс</div>
+          <h2>От разговора<br>до работающей системы</h2>
+        </div>
+        <p class="lead" style="max-width:34ch">Без брифов на 40 страниц. Первый прототип показываю на третий день.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h4>Разбор</h4><p>20 минут: что делаете руками, сколько это съедает, где теряются деньги.</p></div>
+        <div class="step reveal"><h4>Прототип</h4><p>Собранная за 2–3 дня рабочая версия на ваших данных, а не макет.</p></div>
+        <div class="step reveal"><h4>Запуск</h4><p>Настраиваю сервер, доступы, уведомления, передаю инструкцию.</p></div>
+        <div class="step reveal"><h4>Поддержка</h4><p>Правки и доработки по подписке, без простоев и «перезвоните позже».</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="eyebrow">цены</div>
+          <h2>Понятно<br>и без сюрпризов</h2>
+        </div>
+        <p class="lead" style="max-width:34ch">Фиксированная стоимость на этап. Дороже — только если расширяем задачу.</p>
+      </div>
+      <div class="plans">
+        <article class="card plan card-pad reveal">
+          <h4>Старт</h4>
+          <div class="num">15 000 <small>₽</small></div>
+          <p style="font-size:13.5px;color:var(--muted)">Одна задача, один инструмент</p>
+          <ul>
+            <li>Telegram-бот или дайджест</li>
+            <li>Один источник данных</li>
+            <li>Запуск на вашем сервере</li>
+            <li>Инструкция и передача</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Обсудить</a>
+        </article>
+
+        <article class="card plan best card-pad reveal">
+          <span class="badge">чаще всего</span>
+          <h4>Рабочая система</h4>
+          <div class="num">35 000 <small>₽</small></div>
+          <p style="font-size:13.5px;color:var(--muted)">Автоматизация + панель</p>
+          <ul>
+            <li>До трёх сценариев автоматизации</li>
+            <li>Панель с графиками и фильтрами</li>
+            <li>Разграничение доступов</li>
+            <li>Две недели правок после запуска</li>
+          </ul>
+          <a class="btn btn-mint" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Обсудить</a>
+        </article>
+
+        <article class="card plan card-pad reveal">
+          <h4>Система и поддержка</h4>
+          <div class="num">70 000+ <small>₽</small></div>
+          <p style="font-size:13.5px;color:var(--muted)">Проект на месяц и дольше</p>
+          <ul>
+            <li>Свой сервер, база, интеграции</li>
+            <li>Несколько панелей под роли</li>
+            <li>Контент: ролики и титры в пакете</li>
+            <li>Поддержка от 5 000 ₽/мес</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Обсудить</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">вопросы</div><h2>Что обычно спрашивают</h2></div></div>
+      <div class="faq reveal">
+        <details class="q"><summary>Мне нужны свои разработчики?</summary><p>Нет. Я закрываю весь цикл: сервер, код, запуск. Вам нужен только доступ к тому, что автоматизируем — таблицы, CRM, сайт, бот.</p></details>
+        <details class="q"><summary>Где всё будет работать?</summary><p>На вашем сервере или на моём, с передачей доступов. Данные не уходят третьим лицам — оплата идёт за работу, а не за подписку.</p></details>
+        <details class="q"><summary>Сколько живёт такой проект?</summary><p>Годами, если не меняется процесс. Сломалось после обновления источника — правлю в рамках поддержки. Для клиентов, которым нужен только результат, это как режим «поставил и забыл».</p></details>
+        <details class="q"><summary>Что если задача не подойдёт?</summary><p>Скажу на разборе, до оплаты. Бывает, что дешевле нанять человека или поменять процесс — тогда так и напишу.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="eyebrow" style="justify-content:center">начнём</div>
+      <h2>Расскажите, что делаете руками. <em>Покажу, как это убрать.</em></h2>
+      <p class="lead" style="text-align:center">Бесплатный разбор 20 минут: смотрю процесс, называю срок и цену. Без обязательств.</p>
+      <a class="btn btn-mint" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><span class="logo" style="font-size:19px">ТА<span style="color:var(--mint)">К</span>Т</span> <span style="margin-left:10px">— автоматизация, панели, видео</span></div>
+    <div class="mono" style="font-size:12px">2026 · работаю по договору · <a href="https://t.me/ilnurbasyrov" style="color:var(--mint);text-decoration:none">telegram</a></div>
+  </div>
+</footer>
+
+<script>
+const fmt = n => new Intl.NumberFormat('ru-RU').format(n);
+
+// появление секций
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }),
+  { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// живой блок из Пулта
+async function live() {
+  try {
+    const r = await fetch('demo.json');
+    const d = await r.json();
+    const today = d.days[d.days.length - 1];
+    document.getElementById('ring-num').textContent = today.orders;
+    document.getElementById('k-rev').textContent = new Intl.NumberFormat('ru-RU').format(today.revenue) + ' ₽';
+    document.getElementById('k-avg').textContent = today.avg + ' ₽';
+    document.getElementById('k-rep').textContent = d.kpi.repeat + '%';
+    const arc = document.getElementById('ring-arc');
+    const pct = Math.min(1, today.orders / 400);
+    arc.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.22,.68,.16,1)';
+    arc.setAttribute('stroke-dashoffset', String(352 - 352 * pct));
+  } catch (e) {
+    document.getElementById('ring-num').textContent = '—';
+  }
+}
+live(); setInterval(live, 30000);
+
+function clock() {
+  const d = new Date();
+  document.getElementById('live-time').textContent = d.toTimeString().slice(0, 5);
+}
+clock(); setInterval(clock, 30000);
+</script>
+</body>
+</html>

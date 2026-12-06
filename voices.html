@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАКТ — кастинг голосов</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .cast { display: grid; gap: 12px; margin-top: 30px; }
+  .voice {
+    display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center;
+    padding: 16px 18px; border: 1px solid var(--stroke); border-radius: 16px;
+    background: rgba(255,255,255,.03); transition: border-color .2s, background .2s;
+  }
+  .voice:hover, .voice.playing { border-color: rgba(95,227,161,.4); background: rgba(95,227,161,.05); }
+  .play {
+    width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--stroke-2);
+    background: rgba(255,255,255,.05); color: var(--mint); display: grid; place-items: center;
+    cursor: pointer; transition: .18s var(--ease);
+  }
+  .play:hover { background: var(--mint); color: #04120B; }
+  .play svg { width: 18px; height: 18px; fill: currentColor; }
+  .name { font-size: 15px; font-weight: 500; }
+  .meta { font: 500 11px/1 'JetBrains Mono', monospace; color: var(--muted); letter-spacing: .06em; margin-top: 6px; text-transform: uppercase; }
+  .code {
+    font: 500 12px/1 'JetBrains Mono', monospace; color: var(--mint);
+    border: 1px solid rgba(95,227,161,.35); border-radius: 8px; padding: 8px 10px; background: rgba(95,227,161,.07);
+  }
+  .hint { margin-top: 26px; padding: 16px 18px; border-radius: 14px; border: 1px dashed var(--stroke-2); color: var(--muted); font-size: 13.5px; }
+  .hint b { color: var(--fg); }
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="">ТА<span>К</span>Т</a>
+  <a class="navlink" href="video.html">Ролики</a>
+  <a class="navlink" href="dashboard.html">Панель</a>
+  <span class="spacer"></span>
+  <a class="btn btn-mint btn-sm" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать</a>
+</div></header>
+
+<main>
+  <section style="padding-top:64px">
+    <div class="wrap">
+      <div class="eyebrow">кастинг голосов</div>
+      <h1 style="max-width:22ch">Послушай и скажи <em>номер</em></h1>
+      <p class="lead">Один и тот же текст, разные голоса. Нажми на кнопку — проиграется этот вариант. Запомни код (например <span class="mono" style="color:var(--mint)">S-aidar</span>) и пришли мне — пересоберу все ролики под него за пару минут.</p>
+      <div class="cast" id="cast"></div>
+      <div class="hint"><b>Что дальше:</b> выберешь — поставлю этот голос во все три ролика и в озвучку страниц. Если ни один не подошёл, следующий шаг — платный диктор (ElevenLabs, около $5 в месяц): там голоса студийного качества, но уже без бесплатного лимита.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const play = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+const pause = `<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>`;
+let current = null;
+
+fetch('voices/casting.json').then(r => r.json()).then(list => {
+  const box = document.getElementById('cast');
+  list.forEach(v => {
+    const el = document.createElement('div');
+    el.className = 'voice';
+    el.innerHTML = `<button class="play" aria-label="play">${play}</button>
+      <div><div class="name">${v.name}</div><div class="meta">${v.engine}</div></div>
+      <div class="code">${v.code}</div>`;
+    const audio = new Audio('/voices/' + v.file);
+    const btn = el.querySelector('.play');
+    btn.onclick = () => {
+      if (current && current !== audio) { current.pause(); }
+      document.querySelectorAll('.voice').forEach(x => x.classList.remove('playing'));
+      document.querySelectorAll('.play').forEach(b => b.innerHTML = play);
+      if (audio.paused) {
+        audio.play().catch(e => { btn.innerHTML = play; el.classList.remove('playing'); });
+        btn.innerHTML = pause; el.classList.add('playing'); current = audio;
+      } else {
+        audio.pause(); btn.innerHTML = play; el.classList.remove('playing');
+      }
+    };
+    audio.onended = () => { btn.innerHTML = play; el.classList.remove('playing'); };
+    box.appendChild(el);
+  });
+});
+</script>
+</body>
+</html>

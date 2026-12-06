@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАКТ — бот, который принимает заказы</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .auto-hero { padding: 72px 0 20px; }
+  .auto-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .phone {
+    width: 340px; max-width: 100%; margin: 0 auto; border-radius: 34px; padding: 12px;
+    background: linear-gradient(180deg, #14181A, #0B0E10); border: 1px solid var(--stroke-2);
+    box-shadow: 0 40px 90px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .phone-in { border-radius: 26px; overflow: hidden; background: #0D1113; border: 1px solid var(--stroke); }
+  .ph-top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--stroke); }
+  .ph-ava { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(140deg, #5FE3A1, #1F8C5F); display: grid; place-items: center; color: #04120B; font-weight: 600; font-size: 12px; }
+  .ph-name { font-size: 13px; font-weight: 500; }
+  .ph-status { font-size: 11px; color: var(--mint); }
+  .chat { padding: 14px; display: grid; gap: 10px; min-height: 420px; align-content: start; }
+  .msg { max-width: 82%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.45; opacity: 0; transform: translateY(8px); animation: pop .45s var(--ease) forwards; }
+  .msg.in { background: #1B2224; color: var(--fg); border-bottom-left-radius: 5px; }
+  .msg.out { background: linear-gradient(180deg, #2FBE7C, #1F9B64); color: #04120B; border-bottom-right-radius: 5px; margin-left: auto; font-weight: 500; }
+  .msg time { display: block; font: 500 9.5px/1 'JetBrains Mono', monospace; opacity: .6; margin-top: 6px; }
+  .typing { display: flex; gap: 4px; padding: 12px 14px; width: 58px; background: #1B2224; border-radius: 14px; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay: .18s; } .typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%, 60%, 100% { opacity: .25 } 30% { opacity: 1 } }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  .admin-note { margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1px dashed rgba(95,227,161,.35); background: rgba(95,227,161,.06); font-size: 12px; color: var(--fg-soft); }
+  .admin-note b { color: var(--mint); font-weight: 500; }
+
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
+  .fbox { padding: 18px; border: 1px solid var(--stroke); border-radius: 16px; background: rgba(255,255,255,.03); position: relative; }
+  .fbox h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; }
+  .fbox p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .fbox::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--mint); }
+  .fbox:last-child::after { display: none; }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+  .why .card { padding: 20px; }
+  .why b { font: 400 30px/1 'Instrument Serif', serif; display: block; margin-bottom: 6px; }
+  .why span { font-size: 12.5px; color: var(--muted); }
+  @media (max-width: 980px) { .auto-grid, .flow, .why { grid-template-columns: 1fr; } .fbox::after { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="">ТА<span>К</span>Т</a>
+    <a class="navlink" href="#services">Услуги</a>
+    <a class="navlink" href="dashboard.html">Панель</a>
+    <a class="navlink" href="video.html">Видео</a>
+    <span class="spacer"></span>
+    <a class="btn btn-mint btn-sm" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+
+<main>
+  <section class="auto-hero">
+    <div class="wrap auto-grid">
+      <div>
+        <div class="eyebrow">автоматизация · пример работы</div>
+        <h1>Бот принимает<br>заказы, <em>пока вы заняты</em></h1>
+        <p class="lead">Гость пишет в Telegram — бот подтверждает бронь, отправляет счёт и напоминает за час. Рядом с каждым сообщением видно, что происходит внутри: без «магии» и тёмных ящиков.</p>
+        <div class="hero-cta">
+          <a class="btn btn-mint" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Хочу такого бота</a>
+          <a class="btn btn-ghost" href="#prices">Стоимость</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> интерактивный макет — так выглядит сценарий брони для кофейни</div>
+      </div>
+
+      <div>
+        <div class="phone">
+          <div class="phone-in">
+            <div class="ph-top">
+              <div class="ph-ava">П</div>
+              <div><div class="ph-name">Полдень · брони</div><div class="ph-status">онлайн · отвечает сразу</div></div>
+            </div>
+            <div class="chat" id="chat"></div>
+          </div>
+        </div>
+        <div class="admin-note"><b>Владельцу в это же время:</b> «Новая бронь: Аня, 2 гостя, 19:00, стол №4. Оплата на месте. Напомнить в 18:00» — приходит в отдельный чат.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">как устроено</div><h2>Три шага<br>и никакой магии</h2></div>
+        <p class="lead" style="max-width:36ch">Бот — это только вход. Вся логика живёт на сервере: проверка слотов, запись, напоминания, отчёт за день.</p>
+      </div>
+      <div class="flow">
+        <div class="fbox"><h4>1. Гость пишет в Telegram</h4><p>Свободный текст или кнопки: «столик на двоих в 19:00». Бот понимает и уточняет, если чего-то не хватает.</p></div>
+        <div class="fbox"><h4>2. Сервер проверяет и записывает</h4><p>Смотрит занятость, добавляет в таблицу, присылает подтверждение и напоминание. Ошибки — тоже сообщением.</p></div>
+        <div class="fbox"><h4>3. Вы видите только итог</h4><p>Бронь в отдельном чате, отчёт по дню вечером, выгрузка в таблицу — без ручного переноса.</p></div>
+      </div>
+
+      <div class="why">
+        <div class="card"><b>3 сек</b><span>средний ответ гостю, в любое время суток</span></div>
+        <div class="card"><b>0</b><span>потерянных заявок, пока вы на смене</span></div>
+        <div class="card"><b>−2 часа</b><span>ручной работы в день на брони и подтверждения</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">что входит</div><h2>За 15 000 ₽<br> вы получаете</h2></div>
+      </div>
+      <div class="services">
+        <article class="card svc card-pad reveal">
+          <h3>Сценарий</h3>
+          <ul><li>Разбор вашего процесса</li><li>Тексты и кнопки бота</li><li>Правила записи и отмен</li></ul>
+        </article>
+        <article class="card svc card-pad reveal">
+          <h3>Сборка</h3>
+          <ul><li>Бот + сервер на вашем хостинге</li><li>Таблицы и уведомления</li><li>Тестовый прогон с вами</li></ul>
+        </article>
+        <article class="card svc card-pad reveal">
+          <h3>Запуск</h3>
+          <ul><li>Подключение к вашему каналу</li><li>Инструкция и передача</li><li>Две недели правок</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Покажу, как это будет<br><em>работать у вас</em></h2>
+      <p class="lead" style="text-align:center">20 минут разговора: смотрю процесс, называю срок и цену. Без обязательств.</p>
+      <a class="btn btn-mint" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot-in">
+  <div><span class="logo" style="font-size:19px">ТА<span style="color:var(--mint)">К</span>Т</span> <span style="margin-left:10px">— автоматизация, панели, видео</span></div>
+  <div class="mono" style="font-size:12px">2026 · работаю по договору</div>
+</div></footer>
+
+<script>
+const script = [
+  {t: 'in',  text: 'Здравствуйте! Столик на двоих сегодня часов в семь?', time: '18:41', delay: 400},
+  {t: 'out', text: 'Добрый вечер! На 19:00 есть столик у окна и в зале. Какой удобнее?', time: '18:41', delay: 1100},
+  {t: 'in',  text: 'У окна. И два капучино, пожалуйста', time: '18:42', delay: 2100},
+  {t: 'out', text: 'Готово: стол №4, 19:00, капучино 0,4 ×2. Оплата на месте. Напомню за час.', time: '18:42', delay: 2800},
+  {t: 'out', text: 'Если планы поменяются — напишите «отменить», освобожу стол.', time: '18:42', delay: 3400},
+];
+const chat = document.getElementById('chat');
+const typing = document.createElement('div');
+typing.className = 'typing';
+typing.innerHTML = '<i></i><i></i><i></i>';
+
+function add(m, delay) {
+  const wait = m.t === 'out' ? delay - 500 : delay;
+  setTimeout(() => {
+    if (m.t === 'out') { chat.appendChild(typing); }
+    setTimeout(() => {
+      if (m.t === 'out' && typing.parentNode) typing.remove();
+      const el = document.createElement('div');
+      el.className = 'msg ' + m.t;
+      el.innerHTML = m.text + `<time>${m.time}</time>`;
+      chat.appendChild(el);
+    }, m.t === 'out' ? 450 : 0);
+  }, wait);
+}
+// режим для записи ролика: ?state=N — показать первые N сообщений сразу
+const params = new URLSearchParams(location.search);
+if (params.has('state')) {
+  const n = Math.max(0, parseInt(params.get('state'), 10) || 0);
+  script.slice(0, n).forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'msg ' + m.t;
+    el.style.opacity = '1'; el.style.transform = 'none'; el.style.animation = 'none';
+    el.innerHTML = m.text + `<time>${m.time}</time>`;
+    chat.appendChild(el);
+  });
+  if (n < script.length) {
+    const t = document.createElement('div');
+    t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(t);
+  }
+} else {
+  script.forEach(m => add(m, m.delay));
+}
+</script>
+</body>
+</html>

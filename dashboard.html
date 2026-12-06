@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАКТ — панель операций (демо)</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235FE3A1'/%3E%3Cpath d='M9 21c4 3 10 3 14 0' stroke='%2304120B' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+
+  <aside class="rail">
+    <div class="rail-mark">Т</div>
+    <div class="rail-btn on" title="Обзор"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div>
+    <div class="rail-btn" title="Заказы"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+    <div class="rail-btn" title="Агенты"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.6-3.4 4-5 7-5s5.4 1.6 7 5"/></svg></div>
+    <div class="rail-btn" title="Отчёты"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></div>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn" title="Назад на сайт" onclick="location.href='/'"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb">Пространство / <b>Панель операций</b></div>
+      <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" placeholder="Поиск по задачам и позициям"><kbd>⌘K</kbd></div>
+      <div class="top-sep"></div>
+      <div class="avatars"><div class="avatar">А</div><div class="avatar">М</div><div class="avatar">К</div></div>
+    </div>
+
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px">демо на синтетических данных</div>
+          <h1>Панель операций</h1>
+          <p id="company">две точки, 30 дней наблюдений</p>
+        </div>
+        <div class="tools">
+          <div class="fchip" data-period="7">7 дней</div>
+          <div class="fchip on" data-period="30">30 дней</div>
+          <a class="btn btn-ghost btn-sm" href="">← на сайт</a>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="card kpi"><div class="lbl">выручка</div><div class="val" id="k-rev">—</div><div class="delta" id="k-rev-d">+12,4% к прошлому периоду</div>
+          <svg class="sparkline" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 22 L15 19 L30 20 L45 14 L60 15 L75 10 L90 12 L105 7 L120 9" fill="none" stroke="#5FE3A1" stroke-width="1.5"/></svg></div>
+        <div class="card kpi"><div class="lbl">заказы</div><div class="val" id="k-ord">—</div><div class="delta">средний чек <span id="k-avg">—</span></div>
+          <svg class="sparkline" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 20 L15 21 L30 17 L45 18 L60 13 L75 14 L90 11 L105 12 L120 8" fill="none" stroke="#A78BFA" stroke-width="1.5"/></svg></div>
+        <div class="card kpi"><div class="lbl">повторные</div><div class="val" id="k-rep">—</div><div class="delta">доля гостей с ≥2 визитами</div>
+          <svg class="sparkline" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 16 L20 15 L40 12 L60 13 L80 10 L100 9 L120 11" fill="none" stroke="#F0B25C" stroke-width="1.5"/></svg></div>
+        <div class="card kpi"><div class="lbl">автоматизировано</div><div class="val" id="k-auto">—</div><div class="delta" style="color:var(--muted)">задач делает агент</div>
+          <svg class="sparkline" viewBox="0 0 120 26" preserveAspectRatio="none"><path d="M0 22 L20 18 L40 19 L60 12 L80 13 L100 6 L120 7" fill="none" stroke="#8CF7C6" stroke-width="1.5"/></svg></div>
+      </div>
+
+      <div class="grid">
+        <div class="card panel c8">
+          <div class="panel-head"><span class="panel-title">выручка по дням</span><span class="panel-sub" id="chart-note">30 дней</span></div>
+          <div id="line"></div>
+        </div>
+
+        <div class="card panel c4">
+          <div class="panel-head"><span class="panel-title">каналы продаж</span></div>
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg width="132" height="132" viewBox="0 0 132 132" id="donut"></svg>
+              <div class="center"><b id="donut-val">—</b><small>заказов</small></div>
+            </div>
+            <div class="legend" id="legend"></div>
+          </div>
+        </div>
+
+        <div class="card panel c4">
+          <div class="panel-head"><span class="panel-title">топ позиций</span><span class="panel-sub">30 дней</span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+
+        <div class="card panel c8">
+          <div class="panel-head"><span class="panel-title">когда приходят гости</span><span class="panel-sub">часы × дни недели</span></div>
+          <div class="heat" id="heat"></div>
+          <div class="heat-legend">меньше <i style="width:11px;height:11px;border-radius:3px;background:rgba(95,227,161,.15);display:inline-block"></i><i style="width:11px;height:11px;border-radius:3px;background:rgba(95,227,161,.45);display:inline-block"></i><i style="width:11px;height:11px;border-radius:3px;background:rgba(95,227,161,.8);display:inline-block"></i> больше</div>
+        </div>
+
+        <div class="card panel c7">
+          <div class="panel-head"><span class="panel-title">что делает агент</span><span class="panel-sub" id="task-note"></span></div>
+          <table class="table">
+            <thead><tr><th>задача</th><th>кто</th><th>статус</th><th>время</th></tr></thead>
+            <tbody id="tasks"></tbody>
+          </table>
+        </div>
+
+        <div class="card panel c5">
+          <div class="panel-head"><span class="panel-title">журнал</span><span class="panel-sub">последние события</span></div>
+          <div class="log" id="log"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+const rub = n => fmt(n) + ' ₽';
+const money = n => n >= 1e6 ? (n / 1e6).toFixed(2).replace('.', ',') + ' млн ₽'
+              : n >= 1e3 ? Math.round(n / 1e3) + ' тыс ₽' : fmt(n) + ' ₽';
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' млн'
+              : n >= 1e3 ? Math.round(n / 1e3) + ' тыс' : String(n);
+let DATA = null, PERIOD = 30;
+
+async function load() {
+  const r = await fetch('demo.json');
+  DATA = await r.json();
+  document.getElementById('company').textContent = DATA.company + ' · обновлено только что';
+  render();
+}
+
+function render() {
+  const days = DATA.days.slice(-PERIOD);
+  const rev = days.reduce((s, d) => s + d.revenue, 0);
+  const ord = days.reduce((s, d) => s + d.orders, 0);
+
+  document.getElementById('k-rev').textContent = money(rev);
+  document.getElementById('k-ord').textContent = fmt(ord);
+  document.getElementById('k-avg').textContent = rub(rev / ord);
+  document.getElementById('k-rep').textContent = DATA.kpi.repeat + '%';
+  document.getElementById('k-auto').textContent = '4 из 5';
+  document.getElementById('chart-note').textContent = PERIOD + ' дней';
+  document.getElementById('donut-val').textContent = fmt(DATA.kpi.orders);
+
+  drawLine(days);
+  drawDonut();
+  drawBars();
+  drawHeat();
+  drawTasks();
+  drawLog();
+}
+
+function drawLine(days) {
+  const W = 640, H = 210, P = 26;
+  const max = Math.max(...days.map(d => d.revenue)) * 1.08;
+  const min = Math.min(...days.map(d => d.revenue)) * 0.9;
+  const x = i => P + i * (W - 2 * P) / (days.length - 1);
+  const y = v => H - P - (v - min) / (max - min) * (H - 2 * P);
+  const pts = days.map((d, i) => [x(i), y(d.revenue)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const area = line + ` L${x(days.length - 1)} ${H - P} L${P} ${H - P} Z`;
+  const gridY = [0, .25, .5, .75, 1].map(f => {
+    const yy = P + f * (H - 2 * P);
+    const val = max - f * (max - min);
+    return `<line x1="${P}" y1="${yy}" x2="${W - P}" y2="${yy}" stroke="rgba(255,255,255,.06)"/>
+            <text x="${W - P + 6}" y="${yy + 4}" fill="#8A9793" font-size="9" font-family="JetBrains Mono">${short(val)}</text>`;
+  }).join('');
+  const dots = pts.filter((_, i) => i % Math.ceil(days.length / 6) === 0)
+    .map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#5FE3A1"/>`).join('');
+
+  document.getElementById('line').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5FE3A1" stop-opacity=".28"/><stop offset="1" stop-color="#5FE3A1" stop-opacity="0"/>
+      </linearGradient></defs>
+      ${gridY}
+      <path d="${area}" fill="url(#lg)"/>
+      <path d="${line}" fill="none" stroke="#5FE3A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      ${dots}
+    </svg>`;
+}
+
+function drawDonut() {
+  const R = 52, C = 2 * Math.PI * R;
+  let off = 0;
+  const segs = DATA.channels.map(c => {
+    const len = C * c.value / 100;
+    const s = `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${c.color}" stroke-width="12"
+      stroke-dasharray="${len - 3} ${C - len + 3}" stroke-dashoffset="${-off}" transform="rotate(-90 66 66)" stroke-linecap="round"/>`;
+    off += len;
+    return s;
+  }).join('');
+  document.getElementById('donut').innerHTML = `<circle cx="66" cy="66" r="${R}" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="12"/>${segs}`;
+  document.getElementById('legend').innerHTML = DATA.channels.map(c =>
+    `<div class="leg"><i style="background:${c.color}"></i>${c.name}<span>${c.value}%</span></div>`).join('');
+}
+
+function drawBars() {
+  const max = Math.max(...DATA.items.map(i => i.sum));
+  document.getElementById('bars').innerHTML = DATA.items.map(i => `
+    <div class="bar-row"><span>${i.name}</span>
+      <div class="bar-track"><div class="bar-fill" data-w="${(i.sum / max * 100).toFixed(1)}"></div></div>
+      <b>${short(i.sum)}</b></div>`).join('');
+  requestAnimationFrame(() => document.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%'));
+}
+
+function drawHeat() {
+  const wd = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+  let cells = '';
+  for (let d = 0; d < 7; d++) for (let h = 0; h < 12; h++) {
+    const v = DATA.heat[d][h] / 100;
+    cells += `<i title="${wd[d]} ${8 + h}:00 — ${Math.round(DATA.heat[d][h])}%" style="background:rgba(95,227,161,${(0.06 + v * 0.72).toFixed(2)})"></i>`;
+  }
+  document.getElementById('heat').innerHTML = cells;
+}
+
+function drawTasks() {
+  const st = { 'Готово': 'new', 'В работе': 'applied', 'Ждёт подтверждения': 'later', 'Утверждено': 'applied' };
+  document.getElementById('tasks').innerHTML = DATA.tasks.map(t => `
+    <tr><td class="t">${t.title}</td><td>${t.who}</td>
+      <td><span class="badge ${st[t.state] || ''}">${t.state}</span></td>
+      <td class="mono-sm">${t.at}</td></tr>`).join('');
+  document.getElementById('task-note').textContent = 'сегодня';
+}
+
+function drawLog() {
+  const ev = [
+    ['Отчёт по выручке отправлен в Telegram', '08:05'],
+    ['Остатки сверены: расхождение 2 позиции', '08:12'],
+    ['Поставщик подтвердил заказ сиропов', '09:44'],
+    ['Отзыв на Яндекс.Картах: ответ подготовлен', '10:16'],
+    ['Смена на завтра: нужен ещё один бариста', '11:03'],
+    ['Сток круассанов ниже нормы — заявка создана', '11:28'],
+  ];
+  document.getElementById('log').innerHTML = ev.map(([t, h]) =>
+    `<div class="log-item"><span class="log-dot"></span><div><div class="log-txt">${t}</div><div class="log-time">${h}</div></div></div>`).join('');
+}
+
+document.querySelectorAll('[data-period]').forEach(el => el.onclick = () => {
+  document.querySelectorAll('[data-period]').forEach(x => x.classList.remove('on'));
+  el.classList.add('on');
+  PERIOD = +el.dataset.period;
+  render();
+});
+
+load();
+</script>
+</body>
+</html>

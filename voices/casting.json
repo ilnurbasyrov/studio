@@ -1,0 +1,93 @@
+[
+ {
+  "code": "S-aidar",
+  "name": "Silero · Айдар — низкий, спокойный",
+  "file": "s_aidar.mp3",
+  "dur": 8.4,
+  "engine": "Silero v4 (локально)"
+ },
+ {
+  "code": "S-eugene",
+  "name": "Silero · Юджин — ровный, мягче",
+  "file": "s_eugene.mp3",
+  "dur": 6.8,
+  "engine": "Silero v4 (локально)"
+ },
+ {
+  "code": "S-baya",
+  "name": "Silero · Байя — женский, тёплый",
+  "file": "s_baya.mp3",
+  "dur": 8.5,
+  "engine": "Silero v4 (локально)"
+ },
+ {
+  "code": "S-kseniya",
+  "name": "Silero · Ксения — женский, чёткий",
+  "file": "s_kseniya.mp3",
+  "dur": 8.2,
+  "engine": "Silero v4 (локально)"
+ },
+ {
+  "code": "S-xenia",
+  "name": "Silero · Ксения-2 — женский, мягкий",
+  "file": "s_xenia.mp3",
+  "dur": 7.2,
+  "engine": "Silero v4 (локально)"
+ },
+ {
+  "code": "S-aidar-eq",
+  "name": "Silero · aidar + обработка (как в роликах)",
+  "file": "s_aidar_eq.mp3",
+  "dur": 8.4,
+  "engine": "Silero + EQ/компрессия"
+ },
+ {
+  "code": "S-eugene-eq",
+  "name": "Silero · eugene + обработка (как в роликах)",
+  "file": "s_eugene_eq.mp3",
+  "dur": 6.8,
+  "engine": "Silero + EQ/компрессия"
+ },
+ {
+  "code": "P-dmitri",
+  "name": "Piper · Дмитрий — дикторский",
+  "file": "p_dmitri.mp3",
+  "dur": 7.0,
+  "engine": "Piper (локально)"
+ },
+ {
+  "code": "P-denis",
+  "name": "Piper · Денис — разговорный",
+  "file": "p_denis.mp3",
+  "dur": 8.2,
+  "engine": "Piper (локально)"
+ },
+ {
+  "code": "P-ruslan",
+  "name": "Piper · Руслан — глубокий",
+  "file": "p_ruslan.mp3",
+  "dur": 7.2,
+  "engine": "Piper (локально)"
+ },
+ {
+  "code": "P-irina",
+  "name": "Piper · Ирина — женский",
+  "file": "p_irina.mp3",
+  "dur": 9.7,
+  "engine": "Piper (локально)"
+ },
+ {
+  "code": "E-Svetlana",
+  "name": "Edge · Светлана — нейроголос Microsoft",
+  "file": "e_ru-RU-SvetlanaNeural.mp3",
+  "dur": 0,
+  "engine": "Microsoft Edge (онлайн)"
+ },
+ {
+  "code": "E-Andrew",
+  "name": "Edge · Эндрю — мультиязычный (с акцентом)",
+  "file": "e_en-US-AndrewMultilingualNeural.mp3",
+  "dur": 0,
+  "engine": "Microsoft Edge (онлайн)"
+ }
+]

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАКТ — вертикальные ролики для бизнеса</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+  .reel { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--stroke-2); background: #0A0C0E; box-shadow: 0 30px 60px -40px #000; }
+  .reel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #0A0C0E; }
+  .reel-cap { padding: 14px 16px 16px; border-top: 1px solid var(--stroke); }
+  .reel-cap b { display: block; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .reel-cap span { font-size: 12.5px; color: var(--muted); }
+  .meta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .use { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+  .use .card { padding: 22px; }
+  .use h4 { margin: 0 0 8px; font-size: 15px; font-weight: 500; }
+  .use p { margin: 0; font-size: 13px; color: var(--muted); }
+  .table-prices { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 14px; }
+  .table-prices th, .table-prices td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--stroke); }
+  .table-prices th { font: 500 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .table-prices td b { font-family: 'Instrument Serif', serif; font-size: 22px; font-weight: 400; }
+  @media (max-width: 980px) { .reels, .use { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="">ТА<span>К</span>Т</a>
+    <a class="navlink" href="#services">Услуги</a>
+    <a class="navlink" href="dashboard.html">Панель</a>
+    <a class="navlink" href="automation.html">Бот</a>
+    <span class="spacer"></span>
+    <a class="btn btn-mint btn-sm" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать</a>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top:70px">
+    <div class="wrap">
+      <div class="eyebrow">видео · примеры работ</div>
+      <h1 style="max-width:20ch">Три ролика,<br>собранные <em>за вечер</em></h1>
+      <p class="lead">Скриншоты, титры, озвучка, ритм — вот из чего складывается видео для соцсетей и сайта. Ниже три настоящих ролика: панель, бот и сам этот пример. Каждый собран из ваших материалов, без съёмочной группы.</p>
+      <div class="meta-row">
+        <span class="chip">1080 × 1920</span><span class="chip">титры</span><span class="chip">озвучка</span><span class="chip">сборка под ключ</span>
+      </div>
+
+      <div class="reels">
+        <div class="reel">
+          <video src="media/panel.mp4" poster="/img/panel_poster.jpg" controls playsinline preload="metadata"></video>
+          <div class="reel-cap"><b>Панель в работе</b><span>живой интерфейс: прокрутка и смена периода</span></div>
+        </div>
+        <div class="reel">
+          <video src="media/bot.mp4" poster="/img/bot_poster.jpg" controls playsinline preload="metadata"></video>
+          <div class="reel-cap"><b>Бот принимает брони</b><span>переписка по шагам — от вопроса до подтверждения</span></div>
+        </div>
+        <div class="reel">
+          <video src="media/site.mp4" poster="/img/site_poster.jpg" controls playsinline preload="metadata"></video>
+          <div class="reel-cap"><b>Сайт целиком</b><span>услуги, примеры и цены за двенадцать секунд</span></div>
+        </div>
+      </div>
+
+      <div class="use">
+        <div class="card"><h4>Для соцсетей</h4><p>Reels, Shorts, VK Клипы: вертикальный кадр, крупные титры, звук — формат, который не нужно переверстывать.</p></div>
+        <div class="card"><h4>Для сайта</h4><p>Демо продукта или услуги на первом экране: 15 секунд объясняют больше, чем три абзаца текста.</p></div>
+        <div class="card"><h4>Для клиентов</h4><p>Персональное видео вместо письма: скриншот + голос + титры, отправляется ссылкой в Telegram.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">цена</div><h2>Сколько стоит<br>ролик</h2></div>
+        <p class="lead" style="max-width:34ch">Считаю по минутам исходника и сложности анимации. Первый пробный ролик — со скидкой.</p></div>
+      <table class="table-prices">
+        <tr><th>что</th><th>срок</th><th>цена</th></tr>
+        <tr><td>Ролик из ваших скриншотов и записей (до 30 с)</td><td>2 дня</td><td><b>3 000 ₽</b></td></tr>
+        <tr><td>Нарезка вебинара или подкаста на 5 клипов с титрами</td><td>3 дня</td><td><b>8 000 ₽</b></td></tr>
+        <tr><td>Пакет 10 роликов в месяц с озвучкой и обложками</td><td>по графику</td><td><b>20 000 ₽</b></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Пришлите запись<br>или <em>скриншоты</em></h2>
+      <p class="lead" style="text-align:center">Соберу пробный ролик за день, покажу и отдам без оплаты, если не понравится.</p>
+      <a class="btn btn-mint" href="https://t.me/ilnurbasyrov" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap foot-in">
+  <div><span class="logo" style="font-size:19px">ТА<span style="color:var(--mint)">К</span>Т</span> <span style="margin-left:10px">— автоматизация, панели, видео</span></div>
+  <div class="mono" style="font-size:12px">2026 · работаю по договору</div>
+</div></footer>
+</body>
+</html>
