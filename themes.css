@@ -56,3 +56,21 @@ body[data-theme="sushi"] .fchip.on { background: #FF4D5E; color: #1B0A13; border
 body[data-theme="sushi"] .sparkline path { stroke: #FF6D7C; }
 body[data-theme="sushi"] .badge { background: rgba(255, 77, 94, .16); color: #FF9AA4; border-radius: 999px; }
 body[data-theme="sushi"] .rail-btn.on { background: rgba(255, 77, 94, .16); border-color: rgba(255, 77, 94, .3); }
+
+/* ---------- клиника: светлая, прохладная, спокойная ---------- */
+body[data-theme="clinic"] {
+  --bg: #F2F6F7; --bg-2: #F8FBFB; --fg: #16262B; --fg-soft: #35505A; --muted: #7C939B;
+  --stroke: rgba(22, 38, 43, .10); --stroke-2: rgba(22, 38, 43, .18);
+  --mint: #2F7F8F; --mint-deep: #1F5D6A;
+  background: radial-gradient(900px 520px at 80% -10%, #E1F0F2, transparent 70%), var(--bg);
+}
+body[data-theme="clinic"] .topbar { background: rgba(248, 251, 251, .93); }
+body[data-theme="clinic"] .rail { background: rgba(255, 255, 255, .6); }
+body[data-theme="clinic"] .rail-mark { background: linear-gradient(160deg, #4FA3B2, #1F5D6A); color: #F3FBFC; }
+body[data-theme="clinic"] .card, body[data-theme="clinic"] .panel { background: #FFFFFF; border-color: #E1ECEE; box-shadow: 0 10px 26px -22px rgba(22, 38, 43, .5); }
+body[data-theme="clinic"] .kpi .val { color: #16262B; }
+body[data-theme="clinic"] .eyebrow { color: #2F7F8F; }
+body[data-theme="clinic"] .bar-fill { background: linear-gradient(90deg, #4FA3B2, #9AD6DE); }
+body[data-theme="clinic"] .fchip.on { background: #2F7F8F; color: #F3FBFC; border-color: #2F7F8F; }
+body[data-theme="clinic"] .badge { background: rgba(47, 127, 143, .12); color: #1F5D6A; }
+body[data-theme="clinic"] .sparkline path { stroke: #4FA3B2; }
