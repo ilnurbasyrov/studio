@@ -39,6 +39,13 @@
   .fbox::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); color: var(--mint); }
   .fbox:last-child::after { display: none; }
   @media (max-width: 980px) { .cargo-grid, .flow { grid-template-columns: 1fr; } .fbox::after { display: none; } }
+  /* грузовая тема: стальной синий вместо мятного */
+  .msg.out { background: linear-gradient(180deg, #3FA9D9, #1E7BA8); color: #04121A; }
+  .ph-ava { background: linear-gradient(140deg, #5FD8E8, #1E7BA8); }
+  .ph-status, .load i { color: #7FE3F0; }
+  .admin-note { border-color: rgba(95, 216, 232, .35); background: rgba(95, 216, 232, .06); }
+  .admin-note b { color: #7FE3F0; }
+  .dot { background: #5FD8E8; }
 </style>
 </head>
 <body>

@@ -1,0 +1,58 @@
+/* Темы панелей по отраслям: у каждого бизнеса свой характер */
+
+/* ---------- салон красоты: светлая, тёплая, с засечками ---------- */
+body[data-theme="salon"] {
+  --bg: #F7F0E8; --bg-2: #FCF7F2; --fg: #2B2521; --fg-soft: #4A413A; --muted: #8C7B6D;
+  --stroke: rgba(43, 37, 33, .10); --stroke-2: rgba(43, 37, 33, .2);
+  --mint: #B4654A; --mint-deep: #8F4A34;
+  background: radial-gradient(900px 520px at 85% -8%, #FCE3D4, transparent 70%), var(--bg);
+}
+body[data-theme="salon"] .topbar { background: rgba(252, 247, 242, .92); }
+body[data-theme="salon"] .rail { background: rgba(255, 255, 255, .6); }
+body[data-theme="salon"] .rail-mark { background: linear-gradient(160deg, #C97C5E, #8F4A34); color: #FFF6EF; }
+body[data-theme="salon"] .card, body[data-theme="salon"] .panel { background: #FFFFFF; border-color: #EDE2D8; box-shadow: 0 10px 26px -20px rgba(43, 37, 33, .55); }
+body[data-theme="salon"] h1, body[data-theme="salon"] .kpi .val { font-family: 'Instrument Serif', 'DejaVu Serif', serif; font-weight: 400; letter-spacing: -.01em; }
+body[data-theme="salon"] h1 { color: #2B2521; }
+body[data-theme="salon"] .kpi .val { color: #2B2521; }
+body[data-theme="salon"] .eyebrow { color: #A85E45; }
+body[data-theme="salon"] .bar-fill { background: linear-gradient(90deg, #C97C5E, #E7A98C); }
+body[data-theme="salon"] .fchip.on { background: #B4654A; color: #FFF6EF; border-color: #B4654A; }
+body[data-theme="salon"] .sparkline path { stroke: #C4805F; }
+body[data-theme="salon"] .badge { background: rgba(180, 101, 74, .12); color: #8F4A34; }
+
+/* ---------- автосервис: тёмная, индустриальная, моно ---------- */
+body[data-theme="auto"] {
+  --bg: #0B0C0D; --bg-2: #101214; --fg: #F2F3F4; --fg-soft: #C9CDD1; --muted: #8A9095;
+  --stroke: rgba(255, 255, 255, .12); --stroke-2: rgba(255, 255, 255, .22);
+  --mint: #FF6B2C; --mint-deep: #D2511A;
+  background: linear-gradient(180deg, #111315, #0A0B0C 60%);
+}
+body[data-theme="auto"] .topbar { background: rgba(12, 13, 14, .94); border-bottom: 2px solid #FF6B2C; }
+body[data-theme="auto"] .rail-mark { background: #FF6B2C; color: #12060A; border-radius: 4px; }
+body[data-theme="auto"] .rail-btn { border-radius: 4px; }
+body[data-theme="auto"] .card, body[data-theme="auto"] .panel { background: #15181A; border-color: rgba(255, 255, 255, .08); border-radius: 6px; }
+body[data-theme="auto"] .kpi .val { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; color: #FF6B2C; letter-spacing: -.02em; }
+body[data-theme="auto"] h1 { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; letter-spacing: -.03em; text-transform: uppercase; font-size: 26px; }
+body[data-theme="auto"] .panel-title, body[data-theme="auto"] .lbl, body[data-theme="auto"] .crumb { text-transform: uppercase; letter-spacing: .12em; }
+body[data-theme="auto"] .bar-fill { background: linear-gradient(90deg, #FF6B2C, #FFB27A); border-radius: 2px; }
+body[data-theme="auto"] .fchip.on { background: #FF6B2C; color: #12060A; border-color: #FF6B2C; }
+body[data-theme="auto"] .sparkline path { stroke: #FF6B2C; opacity: .8; }
+body[data-theme="auto"] .badge { background: rgba(255, 107, 44, .14); color: #FF8B57; border-radius: 3px; }
+
+/* ---------- доставка суши: тёмно-сливовая, крупная, круглая ---------- */
+body[data-theme="sushi"] {
+  --bg: #170A12; --bg-2: #20101A; --fg: #FFF3EC; --fg-soft: #F0D8CC; --muted: #B991A3;
+  --stroke: rgba(255, 243, 236, .12); --stroke-2: rgba(255, 243, 236, .22);
+  --mint: #FF4D5E; --mint-deep: #C9303F;
+  background: radial-gradient(900px 700px at 20% -10%, #3A1220, transparent 65%), linear-gradient(180deg, #1B0A13, #12070D);
+}
+body[data-theme="sushi"] .topbar { background: rgba(27, 10, 19, .92); }
+body[data-theme="sushi"] .rail-mark { background: linear-gradient(150deg, #FF6B78, #C9303F); color: #1B0A13; }
+body[data-theme="sushi"] .card, body[data-theme="sushi"] .panel { background: #221019; border-color: rgba(255, 243, 236, .1); border-radius: 26px; }
+body[data-theme="sushi"] .kpi .val { font-family: 'DejaVu Sans', 'Manrope', sans-serif; font-weight: 700; letter-spacing: -.03em; }
+body[data-theme="sushi"] h1 { font-weight: 800; letter-spacing: -.03em; }
+body[data-theme="sushi"] .bar-fill { background: linear-gradient(90deg, #FF4D5E, #FF9A76); }
+body[data-theme="sushi"] .fchip.on { background: #FF4D5E; color: #1B0A13; border-color: #FF4D5E; }
+body[data-theme="sushi"] .sparkline path { stroke: #FF6D7C; }
+body[data-theme="sushi"] .badge { background: rgba(255, 77, 94, .16); color: #FF9AA4; border-radius: 999px; }
+body[data-theme="sushi"] .rail-btn.on { background: rgba(255, 77, 94, .16); border-color: rgba(255, 77, 94, .3); }
